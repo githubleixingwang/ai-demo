@@ -1,0 +1,47 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /
+
+app:
+  redis:
+    enabled: false
+
+jasypt:
+  encryptor:
+    # 加密密码，建议通过环境变量或启动参数传入，如：--jasypt.encryptor.password=yourPassword
+    password: ${JASYPT_ENCRYPTOR_PASSWORD:demo-password}
+    # 加密算法
+    algorithm: PBEWithMD5AndDES
+    # 初始化向量生成器
+    iv-generator-classname: org.jasypt.iv.NoIvGenerator
+
+
+spring:
+  application:
+    name: ai-demo
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+      timeout: 3000ms
+
+  jackson:
+    default-property-inclusion: non_null
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+logging:
+  level:
+    root: info
+    com.ai.demo: debug
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+        loggerLevel: basic
